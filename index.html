@@ -1125,6 +1125,13 @@
         const actionButtons = document.getElementById('action-buttons');
         const currentBetEl = document.getElementById('current-bet');
         const balanceEl = document.getElementById('balance');
+        const balanceHeaderEl = document.getElementById('balance-header');
+        
+        // Helper to update both balance displays
+        function updateBalance() {
+            balanceEl.textContent = balance;
+            if (balanceHeaderEl) balanceHeaderEl.textContent = balance;
+        }
         const dealBtn = document.getElementById('deal-btn');
         const strategyHint = document.getElementById('strategy-hint');
         const hintAction = document.getElementById('hint-action');
@@ -1360,7 +1367,7 @@
             if (currentBet === 0 || currentBet > balance) return;
             balance -= currentBet;
             bets = [currentBet];
-            balanceEl.textContent = balance;
+            updateBalance();
             playerHands = [[]];
             dealerHand = [];
             currentHandIndex = 0;
@@ -1434,7 +1441,7 @@
             playSound('chip');
             balance -= bets[currentHandIndex];
             bets[currentHandIndex] *= 2;
-            balanceEl.textContent = balance;
+            updateBalance();
             playerHands[currentHandIndex].push(drawCard());
             renderPlayerHands();
             playSound('card');
@@ -1448,7 +1455,7 @@
             const card2 = playerHands[currentHandIndex][1];
             balance -= bets[currentHandIndex];
             bets.splice(currentHandIndex + 1, 0, bets[currentHandIndex]);
-            balanceEl.textContent = balance;
+            updateBalance();
             playerHands[currentHandIndex] = [card1];
             playerHands.splice(currentHandIndex + 1, 0, [card2]);
             setTimeout(() => {
@@ -1465,7 +1472,7 @@
             if (dealerHand[0].value !== 'A') return;
             insuranceBet = bets[0] / 2;
             balance -= insuranceBet;
-            balanceEl.textContent = balance;
+            updateBalance();
             document.getElementById('insurance-btn').style.display = 'none';
             if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
         }
@@ -1530,7 +1537,7 @@
             let totalPayout = 0;
             results.forEach(r => totalPayout += r.payout);
             balance += totalPayout;
-            balanceEl.textContent = balance;
+            updateBalance();
 
             const totalBet = bets.reduce((a, b) => a + b, 0);
             const netResult = totalPayout - totalBet;
