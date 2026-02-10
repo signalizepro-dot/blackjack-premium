@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>BlackJack Bot Profile - Minimal</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        canvas {
+            border: 2px solid #333;
+            background: white;
+            margin: 20px 0;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background: #000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>BlackJack Bot Profile Picture</h1>
+    <p>Minimalist black-and-white wordmark with spade & club suits</p>
+    <canvas id="canvas" width="512" height="512"></canvas>
+    <button onclick="downloadImage()">Download PNG (512x512)</button>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // White background
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Draw text and suits
+        ctx.fillStyle = 'black';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Bold sans-serif font
+        const fontSize = 72;
+        ctx.font = `bold ${fontSize}px "Arial Black", Arial, sans-serif`;
+
+        const centerY = 256;
+        
+        // "Bl" + spade + "ck"
+        const word1Start = 130;
+        ctx.fillText('Bl', word1Start, centerY);
+        
+        // Spade suit (♠)
+        ctx.font = `${fontSize}px serif`;
+        ctx.fillText('♠', word1Start + 60, centerY);
+        
+        // "ck"
+        ctx.font = `bold ${fontSize}px "Arial Black", Arial, sans-serif`;
+        ctx.fillText('ck', word1Start + 120, centerY);
+
+        // "J" + club + "ck"
+        const word2Start = 310;
+        ctx.fillText('J', word2Start, centerY);
+        
+        // Club suit (♣)
+        ctx.font = `${fontSize}px serif`;
+        ctx.fillText('♣', word2Start + 60, centerY);
+        
+        // "ck"
+        ctx.font = `bold ${fontSize}px "Arial Black", Arial, sans-serif`;
+        ctx.fillText('ck', word2Start + 120, centerY);
+
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = 'blackjack-bot-profile.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
