@@ -1,43 +1,50 @@
-# Profunded Premium Blackjack
+# Stake.com Style Blackjack
 
-A premium blackjack mini app combining Stake.com's casino-grade dark felt table with Profunded's futuristic 3D glass and neon branding.
+A premium blackjack mini app designed to replicate **Stake.com's exact blackjack interface** - dark realistic felt table, professional casino graphics, and their signature dark theme.
+
+## Design
+
+**Stake.com Replica:**
+- ✅ Dark navy/gray background (#0f1923)
+- ✅ Dark green realistic felt table (#0a3d2a, #0d4a34)
+- ✅ Subtle felt texture overlay
+- ✅ Professional wooden rail border
+- ✅ Muted color palette (gold accents, dark chips)
+- ✅ Minimal, clean interface
+- ✅ Casino-grade card rendering with realistic shadows
+- ✅ Dark theme throughout
+
+**No bright colors, no neon, no futuristic elements** - pure Stake.com casino realism.
 
 ## Features
 
-- **Premium Graphics**: Dark felt table inspired by Stake.com with realistic casino aesthetics
-- **Profunded Branding**: 3D glass effects, neon cyan/purple gradients, modern futuristic design
-- **Standard Blackjack**: Full blackjack rules with basic strategy hints
+- **Standard Blackjack**: Full rules with Hit, Stand, Double, Surrender
+- **Strategy Hints**: Optional basic strategy recommendations
 - **Customizable Settings**:
   - Number of decks (1-8)
   - Dealer hits soft 17
   - Double after split
   - Resplit allowed
   - Strategy hints toggle
-- **Sound Effects**: Card dealing, chip sounds, win/lose audio
-- **Smooth Animations**: Professional transitions and card animations
-- **Telegram Web App**: Fully integrated with Telegram Mini Apps
+- **Smooth Animations**: Professional card dealing and transitions
+- **Telegram Integration**: Full Telegram Mini Apps support
 
 ## Live Demo
 
 🎰 **[Play Now](https://signalizepro-dot.github.io/blackjack-premium/)**
 
-## Bot Integration
+## Deployment
 
-This app is configured for Telegram bot: `@ProfundedBlackjackBot`
+See `QUICKSTART.md` for 5-minute deployment guide.
 
 ## Technology
 
 - Pure HTML/CSS/JavaScript
-- No external dependencies (except Telegram WebApp SDK)
-- Responsive design for mobile
-- Optimized for Telegram Mini Apps
-
-## Deployment
-
-Hosted on GitHub Pages:
-- Repository: `signalizepro-dot/blackjack-premium`
-- URL: `https://signalizepro-dot.github.io/blackjack-premium/`
+- Inter font (Stake.com uses similar)
+- No dependencies except Telegram WebApp SDK
+- Single-file deployment
 
 ---
 
-Built with ♠️ by Profunded
+**Style:** Stake.com Casino Replica  
+**Theme:** Dark, Professional, Realistic
